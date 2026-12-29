@@ -1,6 +1,6 @@
 const L = {
-  tr: { locale: "tr-TR", stars: (n) => `${n} yıldız`, half: "0,50 ms", normal: "15,6 ms", refreshed: (d) => `Her gün kendini yeniler. Son yenileme: ${d}.`, other: "[English](README.en.md)" },
-  en: { locale: "en-GB", stars: (n) => `${n} ${n === 1 ? "star" : "stars"}`, half: "0.50 ms", normal: "15.6 ms", refreshed: (d) => `Refreshes itself every day. Last refreshed: ${d}.`, other: "[Türkçe](README.md)" },
+  tr: { locale: "tr-TR", stars: (n) => `${n} yıldız`, half: "0,50 ms", normal: "15,6 ms", refreshed: (d) => `Her gün kendini yeniler. Son yenileme: ${d}.`, projects: "Projeler", others: "Diğer projeler", open: "Siteyi aç", code: "Kaynak kod", download: (v) => `${v} indir`, other: ["English", "README.en.md"] },
+  en: { locale: "en-GB", stars: (n) => `${n} ${n === 1 ? "star" : "stars"}`, half: "0.50 ms", normal: "15.6 ms", refreshed: (d) => `Refreshes itself every day. Last refreshed: ${d}.`, projects: "Projects", others: "Other projects", open: "Open site", code: "Source code", download: (v) => `Download ${v}`, other: ["Türkçe", "README.md"] },
 };
 const DARK = { bg: "#000", ink: "#f5f5f7", soft: "#a1a1a6" };
 const LIGHT = { bg: "#f5f5f7", ink: "#1d1d1f", soft: "#6e6e73" };
@@ -16,18 +16,6 @@ export function selectRepos(repos, config) {
     .filter((r) => r.nameWithOwner !== `${config.login}/${config.login}` && !config.hide.includes(r.nameWithOwner))
     .filter((r) => !seen.has(r.nameWithOwner) && seen.add(r.nameWithOwner))
     .sort((a, b) => lead(b) - lead(a) || b.stargazerCount - a.stargazerCount || b.pushedAt.localeCompare(a.pushedAt));
-}
-
-/** Break text into at most two lines, ending with an ellipsis when it does not fit. */
-export function wrap(text, max = 42) {
-  const lines = [""];
-  for (const word of String(text).trim().split(/\s+/)) {
-    const next = `${lines.at(-1)} ${word}`.trim();
-    if (next.length <= max || !lines.at(-1)) lines[lines.length - 1] = next;
-    else if (lines.length < 2) lines.push(word);
-    else { lines[1] = `${lines[1].slice(0, max - 1)}…`; break; }
-  }
-  return lines.map((l) => (l.length > max ? `${l.slice(0, max - 1)}…` : l));
 }
 
 const text = (x, y, size, fill, s, { bold = false, anchor = "middle" } = {}) =>
@@ -48,31 +36,39 @@ function svg(w, h, label, fonts, body, css = "") {
 
 export const hero = (lang, config, dark, fonts) => {
   const c = dark ? DARK : LIGHT;
-  return svg(1200, 400, config.name, fonts,
-    text(600, 232, 250, c.ink, config.name, { bold: true }) + text(600, 326, 44, c.soft, config.tagline[lang]));
+  return svg(1200, 300, config.name, fonts,
+    text(600, 178, 190, c.ink, config.name, { bold: true }) + text(600, 262, 42, c.soft, config.tagline[lang]));
 };
+
+/** A pill button. Width is estimated from the label, with room to spare. */
+export function button(label, primary, fonts) {
+  const w = Math.round([...label].length * 8.3 + 40);
+  const [bg, ink] = primary ? ["#f4c51c", "#121c33"] : ["#e3e5ea", "#1d1d1f"];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="36" viewBox="0 0 ${w} 36" role="img" aria-label="${xml(label)}">
+<style>@font-face{font-family:R;src:url(data:font/woff2;base64,${fonts.regular}) format("woff2")}</style>
+<rect width="${w}" height="36" rx="18" fill="${bg}"/><text x="${w / 2}" y="23.5" text-anchor="middle" font-size="15" fill="${ink}" style="font-family:R,Archivo,Arial,sans-serif">${xml(label)}</text>
+</svg>
+`;
+}
 
 const screen = (shot, x, y, w, border) =>
   `<clipPath id="s"><rect x="${x}" y="${y}" width="${w}" height="${w * 0.625}" rx="18"/></clipPath>
 <image href="data:image/webp;base64,${shot}" x="${x}" y="${y}" width="${w}" height="${w * 0.625}" clip-path="url(#s)"/>
 <rect x="${x}" y="${y}" width="${w}" height="${w * 0.625}" rx="18" fill="none" stroke="${border}" stroke-width="2"/>`;
 
-export const siteTile = (lang, config, shot, fonts) =>
-  svg(1200, 680, config.site.name, fonts,
-    `<rect width="1200" height="680" fill="#f4c51c"/>${text(600, 112, 76, "#121c33", config.site.name, { bold: true })}${text(600, 170, 38, "#121c33", config.site.line[lang])}${screen(shot, 130, 226, 940, "#121c33")}`);
+export const siteTile = (config, shot, fonts) =>
+  svg(1200, 520, config.site.name, fonts, `<rect width="1200" height="520" fill="#f4c51c"/>${screen(shot, 130, 60, 940, "#121c33")}`);
 
 /** The two rows are to scale: marks 15.6 ms apart above, 0.5 ms apart below. */
 function timerTile(lang, p, fonts) {
   const px = 11, x0 = 60, x1 = 1140;
   const row = (ms, y, h) => { let d = ""; for (let x = x0; x <= x1; x += ms * px) d += `M${x.toFixed(1)} ${y}v${h}`; return d; };
-  return svg(1200, 680, p.name, fonts, `<rect width="1200" height="680" fill="#000"/>
-<image href="data:image/png;base64,${p.icon}" x="545" y="22" width="110" height="110" style="image-rendering:pixelated"/>
-${text(600, 178, 54, DARK.ink, p.name, { bold: true })}
-${text(600, 376, 220, DARK.ink, L[lang].half, { bold: true })}
-${text(600, 462, 38, DARK.soft, p.line)}
-<path d="${row(15.6, 520, 40)}" stroke="#6e6e73" stroke-width="3"/>
-<path d="${row(0.5, 590, 90)}" stroke="#30d158" stroke-width="2"/>
-${text(1140, 504, 26, DARK.soft, L[lang].normal, { anchor: "end" })}`);
+  return svg(1200, 460, p.name, fonts, `<rect width="1200" height="460" fill="#000"/>
+<image href="data:image/png;base64,${p.icon}" x="60" y="82" width="150" height="150" style="image-rendering:pixelated"/>
+${text(1140, 236, 230, DARK.ink, L[lang].half, { bold: true, anchor: "end" })}
+<path d="${row(15.6, 316, 36)}" stroke="#6e6e73" stroke-width="3"/>
+<path d="${row(0.5, 380, 80)}" stroke="#30d158" stroke-width="2"/>
+${text(1140, 304, 26, DARK.soft, L[lang].normal, { anchor: "end" })}`);
 }
 
 const ART = {
@@ -102,39 +98,68 @@ const SNAP_CSS = `
 export function tile(lang, p, dark, fonts) {
   if (p.art === "timer") return timerTile(lang, p, fonts);
   const c = dark ? DARK : LIGHT;
-  const lines = wrap(p.line);
-  let y = 146;
-  const head = text(300, 92, Math.min(54, 960 / p.name.length), c.ink, p.name, { bold: true }) +
-    lines.map((l, i) => text(300, (y = 142 + i * 38), 30, c.soft, l)).join("");
   let body;
-  if (ART[p.art]) body = ART[p.art](p);
-  else if (p.shot) body = screen(p.shot, 48, y + 52, 660, dark ? "#424245" : "#d2d2d7");
-  else body = text(300, 440, 190, dark ? "#2c2c2e" : "#d2d2d7", p.name.slice(0, 2), { bold: true }) + text(300, 540, 28, c.soft, [p.language, p.stars > 0 && L[lang].stars(p.stars)].filter(Boolean).join(", "));
-  return svg(600, 600, p.name, fonts, `<rect width="600" height="600" fill="${c.bg}"/>${head}${body}`, p.art === "snap" ? SNAP_CSS : "");
+  if (ART[p.art]) body = `<g transform="translate(0 -205)">${ART[p.art](p)}</g>`;
+  else if (p.shot) body = screen(p.shot, 44, 44, 640, dark ? "#424245" : "#d2d2d7");
+  else body = text(300, 270, 200, dark ? "#48484a" : "#c7c7cc", p.name.slice(0, 2), { bold: true });
+  return svg(600, 400, p.name, fonts, `<rect width="600" height="400" fill="${c.bg}"/>${body}`, p.art === "snap" ? SNAP_CSS : "");
 }
 
 export const slug = (s) => s.toLowerCase().replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Lead tile, one pair, the company site, then the rest in pairs. */
+/** Each project's buttons: download or open first, source code after. */
+const actions = (lang, p) => [
+  p.version && [L[lang].download(p.version), p.release, true],
+  p.site && [L[lang].open, p.site, !p.version],
+  [L[lang].code, p.repo, false],
+].filter(Boolean);
+
+/** Returns the page and every button image it needs, as [path, label, primary]. */
 export function renderReadme(lang, config, projects, { now, siteUp }) {
-  const img = (file, alt, width) => `<img src="assets/${lang}/${file}.svg" width="${width}" alt="${xml(alt)}">`;
-  const link = (p, width) => `<a href="${xml(p.link)}">${img(p.file, [p.name, p.line, p.stars > 0 && L[lang].stars(p.stars), p.version].filter(Boolean).join(". "), width)}</a>`;
+  const t = L[lang];
+  const buttons = new Map();
+  const row = (list) => list.map(([label, href, primary]) => {
+    const path = `assets/buttons/${slug(label)}${primary ? "-primary" : ""}.svg`;
+    buttons.set(path, [path, label, primary]);
+    return `<a href="${xml(href)}"><img src="${path}" height="36" alt="${xml(label)}"></a>`;
+  }).join(" ");
+  const facts = (p) => [p.language, p.stars > 0 && t.stars(p.stars)].filter(Boolean).join(", ");
+  const image = (p, width) => `<a href="${xml(p.site ?? p.repo)}"><img src="assets/${lang}/${p.file}.svg" width="${width}" alt="${xml(p.name)}"></a>`;
+  const words = (p) => `<h3>${xml(p.name)}</h3>\n<p>${xml(p.line)}</p>\n<p><sub>${xml(facts(p))}</sub></p>\n<p>${row(actions(lang, p))}</p>`;
+  const cards = (list) => {
+    const rows = [];
+    for (let i = 0; i < list.length; i += 2) rows.push(`<tr>\n${list.slice(i, i + 2).map((p) => `<td width="50%" valign="top">\n${image(p, "100%")}\n${words(p)}\n</td>`).join("\n")}\n</tr>`);
+    return rows.length ? `<table>\n${rows.join("\n")}\n</table>\n` : "";
+  };
   const wide = projects.filter((p) => p.art === "timer");
   const small = projects.filter((p) => p.art !== "timer");
-  const pairs = [];
-  for (let i = 0; i < small.length; i += 2) pairs.push(small.slice(i, i + 2).map((p) => link(p, 410)).join(" "));
-  const site = siteUp ? [`<a href="${xml(config.site.url)}">${img("site", `${config.site.name}. ${config.site.line[lang]}`, 825)}</a>`] : [];
-  const rows = [...wide.map((p) => link(p, 825)), ...pairs.slice(0, 1), ...site, ...pairs.slice(1)];
-  const date = new Intl.DateTimeFormat(L[lang].locale, { dateStyle: "long", timeZone: "Europe/Istanbul" }).format(now);
-  return `<!-- Generated by scripts/build.mjs. Edit profile.json instead. -->
+  const date = new Intl.DateTimeFormat(t.locale, { dateStyle: "long", timeZone: "Europe/Istanbul" }).format(now);
+  const site = siteUp ? `## ${xml(config.site.name)}
+
+<a href="${xml(config.site.url)}"><img src="assets/${lang}/site.svg" width="100%" alt="${xml(config.site.name)}"></a>
+
+${xml(config.site.line[lang])}
+
+${row([[t.open, config.site.url, true]])}
+` : "";
+  const page = `<!-- Generated by scripts/build.mjs. Edit profile.json instead. -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${lang}/hero-dark.svg"><img src="assets/${lang}/hero-light.svg" width="100%" alt="${xml(`${config.name}. ${config.tagline[lang]}`)}"></picture>
+
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${lang}/hero-dark.svg">${img("hero-light", `${config.name}. ${config.tagline[lang]}`, 825)}</picture>
+${xml(config.intro[lang])}
 
-${rows.join("\n\n")}
-
-<sub>${L[lang].refreshed(date)}</sub> ${L[lang].other}
+${row([...(siteUp ? [[config.site.name, config.site.url, true]] : []), [t.other[0], t.other[1], false]])}
 
 </div>
+
+## ${t.projects}
+
+${wide.map((p) => `${image(p, "100%")}\n\n${words(p)}\n`).join("\n")}
+${cards(small.slice(0, 2))}
+${site}
+${small.length > 2 ? `## ${t.others}\n\n${cards(small.slice(2))}` : ""}
+<sub>${t.refreshed(date)}</sub>
 `;
+  return { page, buttons: [...buttons.values()] };
 }

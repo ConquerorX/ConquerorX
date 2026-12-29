@@ -8,41 +8,71 @@
   "site": {
     "url": "https://dural.us.ci",
     "name": "Dural Yazılım",
-    "line": { "tr": "İşletmeler için web siteleri.", "en": "Websites for businesses." }
+    "line": {
+      "tr": "İşletmeler için web sitesi, yönetim paneli ve bakım. Alan adından yayına kadar tüm kurulum tek elden.",
+      "en": "Websites, admin panels and maintenance for businesses. The whole setup in one place, from domain to launch."
+    }
   },
   "lead": "enixyazilim/MemStand",
-  "extraRepos": ["enixyazilim/MemStand"],
+  "extraRepos": [
+    "enixyazilim/MemStand"
+  ],
   "hide": [],
   "projects": {
     "enixyazilim/MemStand": {
       "art": "timer",
-      "line": { "tr": "Windows zamanlayıcısı, en hassas hâliyle.", "en": "The Windows timer at its most precise." }
+      "line": {
+        "tr": "Windows zamanlayıcısını 0,50 ms hassasiyete çeker ve bekleme belleğini donanımına göre yönetir. Saf C++20 ile yazıldı, ek bir şey kurdurmaz. enixyazilim ile birlikte geliştiriyoruz.",
+        "en": "Brings the Windows timer down to 0.50 ms and manages standby memory to suit your hardware. Written in pure C++20 with nothing else to install. Built together with enixyazilim."
+      }
     },
     "ConquerorX/arcodownloader": {
       "name": "ARCOD Grab",
       "art": "wave",
-      "line": { "tr": "Önce gerçek kaliteyi gör, sonra indir.", "en": "See the real quality, then download." }
+      "line": {
+        "tr": "player.arcod.xyz sayfasına FLAC ve MP3 indirme paneli ekler. Dosyanın gerçek kalitesini indirmeden önce gösterir.",
+        "en": "Adds a FLAC and MP3 download panel to player.arcod.xyz. Shows the real quality of a file before you download it."
+      }
     },
     "ConquerorX/shorts-smooth-scroll": {
       "name": "Shorts Smooth Scroll",
       "art": "snap",
-      "line": { "tr": "Tekerleğin bir adımı, bir video.", "en": "One wheel notch, one video." }
+      "line": {
+        "tr": "YouTube Shorts'un takılan kaydırmasını düzeltir. Tekerleğin bir adımı tam olarak bir video ilerletir.",
+        "en": "Fixes janky YouTube Shorts scrolling. One wheel notch moves exactly one video."
+      }
     },
     "ConquerorX/finans-rehberi": {
       "name": "Finans Rehberi",
-      "line": { "tr": "Fintekler ve bankalar tek rehberde.", "en": "Turkey's fintechs and banks in one guide." }
+      "line": {
+        "tr": "Türkiye'nin lisanslı fintek şirketleri ve bankaları için filtrelenebilir rehber.",
+        "en": "Filterable guide to Turkey's licensed fintech companies and banks."
+      }
     },
     "ConquerorX/antigravity": {
       "name": "Antigravity",
-      "line": { "tr": "Claude CLI kurulumu, adım adım.", "en": "Claude CLI setup, step by step." }
+      "line": {
+        "tr": "Antigravity Tools ile Claude CLI kurulumunu adım adım anlatan rehber.",
+        "en": "Step-by-step guide to setting up Claude CLI with Antigravity Tools."
+      }
     },
     "ConquerorX/deprem-istasyon": {
       "name": "Deprem İstasyonu",
-      "line": { "tr": "Canlı sismograflar tek ekranda.", "en": "Live seismographs on one screen." }
+      "line": {
+        "tr": "İstanbul ve İzmir'deki istasyonların canlı sismograflarını tek ekranda gösterir.",
+        "en": "Shows live seismographs from stations in Istanbul and Izmir on one screen."
+      }
     },
     "ConquerorX/SideStore": {
       "name": "SideStore Rehberi",
-      "line": { "tr": "iPhone'a uygulama yüklemenin yolu.", "en": "How to sideload apps on iPhone." }
+      "line": {
+        "tr": "iPhone'a SideStore ile uygulama yüklemeyi baştan sona anlatan rehber.",
+        "en": "Guide to sideloading iPhone apps with SideStore, start to finish."
+      }
     }
+  },
+  "intro": {
+    "tr": "C++20 ile Windows'un zamanlayıcı ve bellek tarafında, TypeScript ve JavaScript ile web'de çalışıyorum. Mobil uygulamalarda Flutter kullanıyorum.",
+    "en": "I work in C++20 on Windows timers and memory, and in TypeScript and JavaScript on the web. For mobile apps I use Flutter."
   }
 }

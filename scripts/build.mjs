@@ -1,7 +1,7 @@
 // Rebuilds README.md, README.en.md and the tile images from GitHub data.
 // Any API failure throws before a file is written, so the last good page stays up.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { hero, renderReadme, selectRepos, siteTile, slug, tile } from "./lib.mjs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { button, hero, renderReadme, selectRepos, siteTile, slug, tile } from "./lib.mjs";
 import { capture } from "./shots.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -90,17 +90,22 @@ for (const [lang, readme] of [["tr", "README.md"], ["en", "README.en.md"]]) {
     const own = config.projects[r.nameWithOwner] ?? {};
     return {
       name: own.name ?? r.name, line: own.line?.[lang] ?? r.description ?? "", art: own.art, icon: icons[own.art],
-      file: slug(r.name), link: own.art ? r.url : (r.homepageUrl ?? r.url), shot: r.homepageUrl && !own.art ? await b64(shotPath(r.homepageUrl)) : null,
+      file: slug(r.name), repo: r.url, site: r.homepageUrl, release: r.latestRelease?.url, shot: r.homepageUrl && !own.art ? await b64(shotPath(r.homepageUrl)) : null,
       stars: r.stargazerCount, version: r.latestRelease?.tagName, language: r.primaryLanguage?.name,
     };
   }));
-  files.push([readme, renderReadme(lang, config, projects, { now, siteUp: Boolean(siteShot) })]);
+  const { page, buttons } = renderReadme(lang, config, projects, { now, siteUp: Boolean(siteShot) });
+  files.push([readme, page], ...buttons.map(([path, label, primary]) => [path, button(label, primary, fonts)]));
   files.push([`assets/${lang}/hero-dark.svg`, hero(lang, config, true, fonts)], [`assets/${lang}/hero-light.svg`, hero(lang, config, false, fonts)]);
-  if (siteShot) files.push([`assets/${lang}/site.svg`, siteTile(lang, config, siteShot, fonts)]);
+  if (siteShot) files.push([`assets/${lang}/site.svg`, siteTile(config, siteShot, fonts)]);
   // Dark and light alternate like a checkerboard.
   projects.filter((p) => p.art !== "timer").forEach((p, i) => { p.dark = [0, 3].includes(i % 4); });
   for (const p of projects) files.push([`assets/${lang}/${p.file}.svg`, tile(lang, p, p.dark, fonts)]);
 }
-for (const lang of ["tr", "en"]) await mkdir(new URL(`assets/${lang}/`, root), { recursive: true });
+// These folders hold only generated files; clearing them drops tiles and buttons that are no longer used.
+for (const dir of ["tr", "en", "buttons"]) {
+  await rm(new URL(`assets/${dir}/`, root), { recursive: true, force: true });
+  await mkdir(new URL(`assets/${dir}/`, root), { recursive: true });
+}
 await Promise.all(files.map(([path, content]) => writeFile(new URL(path, root), content)));
 console.log(`Built ${repos.length} projects, ${fresh.size}/${wanted.length} screenshots: ${repos.map((r) => r.name).join(", ")}`);
