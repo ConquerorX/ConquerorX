@@ -1,50 +1,48 @@
 {
   "login": "ConquerorX",
   "name": "Emre",
-  "site": { "url": "https://dural.us.ci", "name": "Dural Yazılım" },
-  "featuredCount": 3,
+  "tagline": {
+    "tr": "Windows araçları. Tarayıcı eklentileri. Web siteleri.",
+    "en": "Windows tools. Browser extensions. Websites."
+  },
+  "site": {
+    "url": "https://dural.us.ci",
+    "name": "Dural Yazılım",
+    "line": { "tr": "İşletmeler için web siteleri.", "en": "Websites for businesses." }
+  },
+  "lead": "enixyazilim/MemStand",
   "extraRepos": ["enixyazilim/MemStand"],
   "hide": [],
-  "text": {
-    "tr": {
-      "tagline": "Windows araçları, tarayıcı eklentileri\nve web siteleri yapıyorum.",
-      "intro": "C++20 ile Windows'un zamanlayıcı ve bellek tarafında, TypeScript ve JavaScript ile web'de çalışıyorum. Mobil uygulamalarda Flutter kullanıyorum.",
-      "site": "İşletmeler için web sitesi ve yönetim paneli işleri: "
-    },
-    "en": {
-      "tagline": "I build Windows tools, browser\nextensions and websites.",
-      "intro": "I work in C++20 on Windows timers and memory, and in TypeScript and JavaScript on the web. For mobile apps I use Flutter.",
-      "site": "Websites and admin panels for businesses: "
-    }
-  },
-  "descriptions": {
+  "projects": {
     "enixyazilim/MemStand": {
-      "tr": "Windows zamanlayıcısını 0,50 ms hassasiyete çeken ve bekleme belleğini donanıma göre yöneten araç. Saf C++20; enixyazilim ile birlikte geliştiriyoruz.",
-      "en": "Brings the Windows timer down to 0.50 ms and manages standby memory to suit the hardware. Pure C++20, built together with enixyazilim."
+      "art": "timer",
+      "line": { "tr": "Windows zamanlayıcısı, en hassas hâliyle.", "en": "The Windows timer at its most precise." }
     },
     "ConquerorX/arcodownloader": {
-      "tr": "player.arcod.xyz sayfasına FLAC ve MP3 indirme paneli ekleyen tarayıcı eklentisi. Dosyanın gerçek kalitesini indirmeden önce gösterir.",
-      "en": "Browser extension that adds a FLAC and MP3 download panel to player.arcod.xyz. Shows the real quality of a file before you download it."
+      "name": "ARCOD Grab",
+      "art": "wave",
+      "line": { "tr": "Önce gerçek kaliteyi gör, sonra indir.", "en": "See the real quality, then download." }
     },
     "ConquerorX/shorts-smooth-scroll": {
-      "tr": "YouTube Shorts'un takılan kaydırmasını düzelten Chromium eklentisi. Tekerleğin bir adımı tam olarak bir video ilerletir.",
-      "en": "Chromium extension that fixes janky YouTube Shorts scrolling. One wheel notch moves exactly one video."
+      "name": "Shorts Smooth Scroll",
+      "art": "snap",
+      "line": { "tr": "Tekerleğin bir adımı, bir video.", "en": "One wheel notch, one video." }
     },
     "ConquerorX/finans-rehberi": {
-      "tr": "Türkiye'nin lisanslı fintek şirketleri ve bankaları için filtrelenebilir rehber.",
-      "en": "Filterable guide to Turkey's licensed fintech companies and banks."
+      "name": "Finans Rehberi",
+      "line": { "tr": "Fintekler ve bankalar tek rehberde.", "en": "Turkey's fintechs and banks in one guide." }
     },
     "ConquerorX/antigravity": {
-      "tr": "Antigravity Tools ile Claude CLI kurulumunu anlatan Türkçe ve İngilizce rehber.",
-      "en": "Setup guide for Antigravity Tools with Claude CLI, in Turkish and English."
+      "name": "Antigravity",
+      "line": { "tr": "Claude CLI kurulumu, adım adım.", "en": "Claude CLI setup, step by step." }
     },
     "ConquerorX/deprem-istasyon": {
-      "tr": "Son depremleri tek ekranda gösteren sade sayfa.",
-      "en": "A simple page that shows recent earthquakes on one screen."
+      "name": "Deprem İstasyonu",
+      "line": { "tr": "Canlı sismograflar tek ekranda.", "en": "Live seismographs on one screen." }
     },
     "ConquerorX/SideStore": {
-      "tr": "SideStore için adım adım kurulum rehberi.",
-      "en": "Step-by-step setup guide for SideStore."
+      "name": "SideStore Rehberi",
+      "line": { "tr": "iPhone'a uygulama yüklemenin yolu.", "en": "How to sideload apps on iPhone." }
     }
   }
 }

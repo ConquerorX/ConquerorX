@@ -20,8 +20,11 @@ jobs:
     timeout-minutes: 10
     env:
       GITHUB_TOKEN: ${{ github.token }}
+      RETAKE: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - run: node --test scripts/lib.test.mjs
       - run: node scripts/build.mjs
       - name: Commit changes
