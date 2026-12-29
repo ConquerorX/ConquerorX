@@ -44,6 +44,7 @@ export async function capture(urls) {
       pending.set(++id, { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } });
       ws.send(JSON.stringify({ id, method, params, sessionId }));
     });
+    const { userAgent } = await send("Browser.getVersion");
     await Promise.all(urls.map(async (url) => {
       try {
         const { targetId } = await send("Target.createTarget", { url: "about:blank" });
@@ -51,7 +52,9 @@ export async function capture(urls) {
         await send("Network.enable", {}, sessionId);
         await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, sessionId);
         // Reduced motion settles animated pages into their finished state.
-        await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, sessionId);
+        await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }, { name: "prefers-color-scheme", value: "dark" }] }, sessionId);
+        // Visitors see the Turkish, dark version wherever the runner happens to be.
+        await send("Emulation.setUserAgentOverride", { userAgent: userAgent.replace("Headless", ""), acceptLanguage: "tr-TR,tr" }, sessionId);
         await send("Page.navigate", { url }, sessionId);
         await sleep(18_000);
         if (status.get(sessionId) !== 200) throw new Error(`status ${status.get(sessionId)}`);
