@@ -82,4 +82,4 @@ C++20 ile Windows'un zamanlayıcı ve bellek tarafında, TypeScript ve JavaScrip
 </tr>
 </table>
 
-<sub>Her gün kendini yeniler. Son yenileme: 1 Ocak 2027.</sub>
+<sub>Her gün kendini yeniler. Son yenileme: 2 Ocak 2027.</sub>

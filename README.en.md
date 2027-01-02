@@ -82,4 +82,4 @@ Websites, admin panels and maintenance for businesses. The whole setup in one pl
 </tr>
 </table>
 
-<sub>Refreshes itself every day. Last refreshed: 1 January 2027.</sub>
+<sub>Refreshes itself every day. Last refreshed: 2 January 2027.</sub>
